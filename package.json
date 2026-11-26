@@ -1,0 +1,1 @@
+{"description":"Xray VLESS+WS node behind a tiny Node wrapper, for Render free web service (Singapore)","engines":{"node":">=20"},"main":"server.js","name":"render-node","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
