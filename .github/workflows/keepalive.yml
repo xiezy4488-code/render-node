@@ -1,0 +1,16 @@
+# Keep-alive: ping the Render health endpoint every 5 minutes so the free
+# service never hits 15 minutes without inbound traffic (Render's spin-down
+# trigger). If you rename the Render service, update the URL below.
+# Runs on GitHub Actions in this public repo: public repos have unlimited
+# free Actions minutes, so this costs nothing.
+name: keepalive
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render health endpoint
+        run: curl -fsS -m 30 "https://xray-node-sg.onrender.com/" -o /dev/null -w "HTTP %{http_code}\n"
